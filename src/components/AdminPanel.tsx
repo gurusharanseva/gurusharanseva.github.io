@@ -66,7 +66,7 @@ const AdminPanel = () => {
   // Load saved team/service config from Cloudinary on login
   useEffect(() => {
     if (!loggedIn) return;
-    fetchConfig<Record<string, any>>("team").then(overrides => {
+    fetchConfig<Record<string, any>>("team-members").then(overrides => {
       if (overrides) setTeamData(initialTeam.map(m => ({ ...m, ...overrides[m.id] })));
     });
     fetchConfig<Record<string, any>>("services").then(overrides => {
@@ -109,7 +109,7 @@ const AdminPanel = () => {
       setTeamData(prev => {
         const updated = prev.map(m => m.id === memberId ? { ...m, photoUrl: url } : m);
         const overrides = Object.fromEntries(updated.map(m => [m.id, { name: m.name, role: m.role, roleHindi: m.roleHindi, photoUrl: m.photoUrl }]));
-        uploadConfig("team", overrides);
+        uploadConfig("team-members", overrides);
         return updated;
       });
     } catch { alert("Upload failed."); }
@@ -135,7 +135,7 @@ const AdminPanel = () => {
     setTeamData(prev => {
       const updated = prev.map(m => m.id === id ? { ...m, name: editTeamName, role: editTeamRole, roleHindi: editTeamRoleHindi } : m);
       const overrides = Object.fromEntries(updated.map(m => [m.id, { name: m.name, role: m.role, roleHindi: m.roleHindi, photoUrl: m.photoUrl }]));
-      uploadConfig("team", overrides);
+      uploadConfig("team-members", overrides);
       return updated;
     });
     setEditingTeamId(null);

@@ -71,7 +71,7 @@ const Team = () => {
   const [members, setMembers] = useState(teamMembers);
 
   useEffect(() => {
-    fetchConfig<TeamOverrides>("team").then(overrides => {
+    fetchConfig<TeamOverrides>("team-members").then(overrides => {
       if (!overrides) return;
       setMembers(teamMembers.map(m => ({ ...m, ...overrides[m.id] })));
     });
